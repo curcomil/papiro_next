@@ -131,9 +131,11 @@ const ICONO_INFO = (
 
 interface Props {
   item: Item;
+  /** URL de origen (`?from=`), a la que vuelve el botón de regreso. */
+  desde?: string;
 }
 
-export default function LibroPanel({ item }: Props) {
+export default function LibroPanel({ item, desde }: Props) {
   // Copia en memoria: la edición trabaja sobre este estado, no sobre el item.
   const [secciones, setSecciones] = useState(() => seccionesDe(item.content));
   const [metadata, setMetadata] = useState<Record<string, unknown>>(
@@ -418,7 +420,7 @@ export default function LibroPanel({ item }: Props) {
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden">
       <header className="flex shrink-0 flex-wrap items-center gap-4 border-b border-primary/20 px-6 pt-6 pb-4 lg:px-10">
-        <VolverPendientes className="shrink-0" />
+        <VolverPendientes className="shrink-0" desde={desde} />
         <div role="alert" className="alert alert-soft alert-info min-w-0">
           {ICONO_INFO}
           <p className="home text-sm font-light">{AVISO_SUSTITUIR}</p>

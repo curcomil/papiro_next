@@ -5,9 +5,14 @@ import type {
   ActualizarItemResult,
 } from "./actualizar-item";
 import type {
+  ActualizarEstadoEntrada,
+  ActualizarEstadoResult,
+} from "./actualizar-estado";
+import type {
   EliminarItemEntrada,
   EliminarItemResult,
 } from "./eliminar-item";
+import type { ExportacionResult } from "./exportar-item";
 
 export interface ItemResult {
   success: boolean;
@@ -23,5 +28,10 @@ export interface ItemRepository {
   actualizarContenido(
     entrada: ActualizarContenidoEntrada,
   ): Promise<ActualizarItemResult>;
+  actualizarEstado(
+    entrada: ActualizarEstadoEntrada,
+  ): Promise<ActualizarEstadoResult>;
   eliminar(entrada: EliminarItemEntrada): Promise<EliminarItemResult>;
+  /** ZIP con dc.xml y los binarios; bloqueado por la API si el item es pending. */
+  exportar(internalId: string): Promise<ExportacionResult>;
 }

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import type { Coleccion } from "../domain/coleccion";
 import MiniaturaColeccion from "./MiniaturaColeccion";
+import { rutaColeccion } from "./rutas";
 
 interface Props {
   coleccion: Coleccion;
@@ -7,7 +9,10 @@ interface Props {
 
 export default function TarjetaColeccion({ coleccion }: Props) {
   return (
-    <article className="card w-3/4 cursor-pointer overflow-hidden border border-primary/20 bg-base-100 card-sm shadow-sm transition-all hover:border-primary/50 hover:shadow-md">
+    <Link
+      href={rutaColeccion(coleccion.internalId)}
+      className="card w-3/4 overflow-hidden border border-primary/20 bg-base-100 card-sm shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
+    >
       <MiniaturaColeccion
         miniatura={coleccion.miniatura}
         nombre={coleccion.nombre}
@@ -18,6 +23,6 @@ export default function TarjetaColeccion({ coleccion }: Props) {
           {coleccion.nombre}
         </p>
       </div>
-    </article>
+    </Link>
   );
 }

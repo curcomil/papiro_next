@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSectionParam } from "../hooks/use-section-param";
 import PendientesPanel from "@/modules/pendientes/presentation/PendientesPanel";
 import ColeccionesPanel from "@/modules/colecciones/presentation/ColeccionesPanel";
+import BusquedaPanel from "@/modules/busqueda/presentation/BusquedaPanel";
 
 export interface CurrentUser {
   username: string;
@@ -144,6 +145,22 @@ const Icons = {
       />
     </svg>
   ),
+  busqueda: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+      />
+    </svg>
+  ),
 };
 
 const navItems = [
@@ -153,6 +170,7 @@ const navItems = [
   { id: "check", label: "Revisiones", icon: Icons.check },
   { id: "pendientes", label: "Pendientes", icon: Icons.clock },
   { id: "colecciones", label: "Colecciones", icon: Icons.colecciones },
+  { id: "busqueda", label: "Búsqueda", icon: Icons.busqueda },
 ];
 
 const DEFAULT_SECTION = "overview";
@@ -243,6 +261,7 @@ export function Digitizer_page({ current_user }: Props) {
               "Agregar un nuevo item a un folder existente"}
             {activeNav === "pendientes" && "Registros en espera de revisión"}
             {activeNav === "colecciones" && "Selecciona una colección"}
+            {activeNav === "busqueda" && "Busqueda de registros"}
           </h1>
         </div>
 
@@ -256,6 +275,7 @@ export function Digitizer_page({ current_user }: Props) {
           )}
           {activeNav === "pendientes" && <PendientesPanel />}
           {activeNav === "colecciones" && <ColeccionesPanel />}
+          {activeNav === "busqueda" && <BusquedaPanel />}
         </div>
       </main>
     </div>

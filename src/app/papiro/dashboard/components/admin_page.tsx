@@ -4,6 +4,7 @@ import UsersPanel from "@/modules/users/presentation/UsersPanel";
 import NuevoPanel from "@/modules/nuevo/presentation/NuevoPanel";
 import PendientesPanel from "@/modules/pendientes/presentation/PendientesPanel";
 import ColeccionesPanel from "@/modules/colecciones/presentation/ColeccionesPanel";
+import BusquedaPanel from "@/modules/busqueda/presentation/BusquedaPanel";
 import type { User } from "@/modules/users/domain/user";
 import type { LoadStatus } from "@/modules/users/domain/user-repository";
 import { ThemeToggle } from "../../components/ThemeToggle";
@@ -105,6 +106,22 @@ const Icons = {
       />
     </svg>
   ),
+  busqueda: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+      />
+    </svg>
+  ),
 };
 
 // ── Secciones ──────────────────────────────────────────
@@ -127,6 +144,12 @@ const SECTIONS = [
     label: "Colecciones",
     title: "Selecciona una colección",
     icon: Icons.colecciones,
+  },
+  {
+    id: "busqueda",
+    label: "Búsqueda",
+    title: "Busqueda de registros",
+    icon: Icons.busqueda,
   },
 ] as const;
 
@@ -229,6 +252,7 @@ export default function AdminView({
           {section === "nuevo" && <NuevoPanel />}
           {section === "pendientes" && <PendientesPanel />}
           {section === "colecciones" && <ColeccionesPanel />}
+          {section === "busqueda" && <BusquedaPanel />}
         </div>
       </main>
     </div>

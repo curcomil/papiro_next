@@ -32,24 +32,32 @@ const ICONO_INFO = (
 
 interface Props {
   internalId: string;
+  /** URL de origen (`?from=`), a la que vuelve el botón de regreso. */
+  desde?: string;
 }
 
 /** Marco de las vistas de un solo archivo (no libro). */
-function Contenedor({ children }: { children: ReactNode }) {
+function Contenedor({
+  children,
+  desde,
+}: {
+  children: ReactNode;
+  desde?: string;
+}) {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-10 lg:px-10">
-      <VolverPendientes className="-ml-3 mb-4" />
+      <VolverPendientes className="-ml-3 mb-4" desde={desde} />
       {children}
     </div>
   );
 }
 
-export default function ArchivosPanel({ internalId }: Props) {
+export default function ArchivosPanel({ internalId, desde }: Props) {
   const estado = useItem(internalId);
 
   if (estado.tipo === "loading") {
     return (
-      <Contenedor>
+      <Contenedor desde={desde}>
         <div className="flex justify-center py-16">
           <span className="loading loading-bars loading-xl"></span>
         </div>
@@ -59,7 +67,7 @@ export default function ArchivosPanel({ internalId }: Props) {
 
   if (estado.tipo === "error") {
     return (
-      <Contenedor>
+      <Contenedor desde={desde}>
         <p className="home py-6 text-sm font-light text-error">
           {estado.message}
           {estado.status > 0 ? ` (status ${estado.status})` : null}
@@ -72,14 +80,14 @@ export default function ArchivosPanel({ internalId }: Props) {
 
   // Un libro ocupa toda la pantalla: su layout trae su propia barra superior.
   if (isABook(item.content)) {
-    return <LibroPanel item={item} />;
+    return <LibroPanel item={item} desde={desde} />;
   }
 
   const archivo = nombreDeArchivo(item.content[0] ?? {});
 
   if (!archivo) {
     return (
-      <Contenedor>
+      <Contenedor desde={desde}>
         <p className="home text-sm font-light text-base-content/50">
           Este item no tiene archivos.
         </p>
@@ -90,7 +98,7 @@ export default function ArchivosPanel({ internalId }: Props) {
   const url = rutaArchivo(item, archivo);
 
   return (
-    <Contenedor>
+    <Contenedor desde={desde}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="home truncate text-sm font-light text-base-content/70">

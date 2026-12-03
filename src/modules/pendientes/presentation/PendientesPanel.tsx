@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import BotonEliminar from "./BotonEliminar";
-import BotonPublicar from "./BotonPublicar";
+import BotonCambiarEstado from "./BotonCambiarEstado";
+import BotonDescargar from "./BotonDescargar";
 import MiniaturaPendiente from "./MiniaturaPendiente";
 import { rutaArchivos, rutaClasificar } from "./rutas";
 import { usePendientes } from "./use-pendientes";
@@ -62,12 +63,7 @@ export default function PendientesPanel() {
                   >
                     Clasificar
                   </Link>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-primary btn-xs home font-normal"
-                  >
-                    Exportar
-                  </button>
+                  <BotonDescargar internalId={pendiente.internalId} />
                   <BotonEliminar
                     coleccionInternalId={pendiente.coleccionInternalId}
                     internalId={pendiente.internalId}
@@ -85,7 +81,12 @@ export default function PendientesPanel() {
             </div>
 
             <div>
-              <BotonPublicar />
+              <BotonCambiarEstado
+                etiqueta="Publicar"
+                clase="btn btn-primary btn-sm home h-9 w-full text-sm font-normal"
+                tituloConfirmacion="¿Estás segurx que deseas publicar este registro?"
+                botonConfirmar="Publicar"
+              />
             </div>
           </div>
         </article>
